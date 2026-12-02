@@ -1,17 +1,19 @@
-# Stop on ready
+# Ragebait
 
-Run a local server under this Python script to test its startup and graceful shutdown. The script displays the server's console output, waits for a line ending in `server is on`, then sends `stop` once to the server's console and waits for it to exit.
+Watch an existing console feed for a server startup message. On the first match, the script puts `!cmd stop` on the Windows clipboard, sends Ctrl+V to your active window, and exits. Keep the intended input field focused and press Enter yourself when you're ready to submit it.
 
-The script uses Python's standard library. From your server's working directory, run the script and put your usual server launch command after `--`. For a server started by `start_server.py`, run:
-
-```powershell
-python 'C:\Users\james\Downloads\ragebait\stop_on_ready.py' -- python -u .\start_server.py
-```
-
-For a Minecraft Java server, point Java at your server JAR and match the `Done (...s)!` ready line:
+From the project folder, install the Windows keyboard dependency:
 
 ```powershell
-python 'C:\Users\james\Downloads\ragebait\stop_on_ready.py' --ready-pattern '\bDone \([^)]*\)!' -- java -jar .\server.jar nogui
+python -m pip install pyautogui
 ```
 
-Replace the script path and server command if your files live elsewhere. The launch command must keep the server in the foreground, write its ready message to the console, and accept `stop` on standard input. Each run watches the server it launches. A clean shutdown after `stop` returns exit code `0`. If the server exits before the script can send `stop`, the wrapper reports the failure and returns a nonzero exit code.
+Follow an existing UTF-8 console log and switch to the window where you want the text pasted:
+
+```powershell
+python .\stop_on_ready.py --log 'C:\path\to\console.log'
+```
+
+The watcher starts at the end of the log and reads new complete lines. If your console client streams output through standard output, you can pipe it into `python .\stop_on_ready.py` instead.
+
+The default matches startup messages such as `Server is on`, `Server is running`, `Server has started successfully`, and Minecraft Java's `Done (2.30s)!` line. Use `--ready-pattern` with a case-insensitive Python regex for a different console format. To check what matches, add `--dry-run` to print the command in PowerShell instead of pasting it.
