@@ -1,6 +1,6 @@
-# Ragebait
+# ragebait
 
-Ragebait types `!cmd stop` into the text box you have selected and presses Enter once. It reads the command from `command.txt`.
+The script types `!cmd stop` into the text box you have selected and presses Enter once. It reads the command from `command.txt`.
 
 ## Set up once
 
